@@ -25,17 +25,17 @@ For example on Windows,
 
 mkdir build
 cd build
-cmake  -DHAVE_SSL=ON -G "Visual Studio 15 2017 Win64" -DCMAKE_INSTALL_PREFIX:PATH="install-path" -DOPENSSL_ROOT_DIR="path to openssl" ..
+cmake -G "Visual Studio 15 2017 Win64" -DCMAKE_INSTALL_PREFIX:PATH="install-path" ..
 Then build in Visual Studio or on command prompt.
 
-On Linux (with system openssl),
+On Linux,
 
-cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DHAVE_SSL=ON -DCMAKE_INSTALL_PREFIX:PATH="install-path" ..
+cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX:PATH="install-path" ..
 make -j 4 install
 
-If one has Ninja then (with system openssl),
+If one has Ninja then,
 
-cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DHAVE_SSL=ON -DCMAKE_INSTALL_PREFIX:PATH="install-path" ..
+cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX:PATH="install-path" ..
 ninja install
 
 Alternatively, you can build and install quickfix using [vcpkg](https://github.com/Microsoft/vcpkg/) dependency manager:
@@ -47,4 +47,3 @@ Alternatively, you can build and install quickfix using [vcpkg](https://github.c
     ./vcpkg install quickfix
 
 The quickfix port in vcpkg is kept up to date by Microsoft team members and community contributors. If the version is out of date, please [create an issue or pull request](https://github.com/Microsoft/vcpkg) on the vcpkg repository.
-

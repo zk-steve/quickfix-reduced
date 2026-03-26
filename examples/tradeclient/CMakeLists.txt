@@ -1,8 +1,4 @@
-if (HAVE_SSL AND WIN32)
-set(applink_SOURCE ${OPENSSL_INCLUDE_DIR}/openssl/applink.c)
-endif()
-
-add_executable(tradeclient Application.cpp tradeclient.cpp ${applink_SOURCE})
+add_executable(tradeclient Application.cpp tradeclient.cpp)
 
 target_include_directories(tradeclient PRIVATE ${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/include/quickfix ${PROJECT_SOURCE_DIR})
 
@@ -18,4 +14,3 @@ set_target_properties(tradeclient PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY_RELEASE ${PROJECT_SOURCE_DIR}/bin/release/tradeclient/
                       RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${PROJECT_SOURCE_DIR}/bin/release/tradeclient/)
 endif()    
-

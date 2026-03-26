@@ -25,10 +25,6 @@
 
 #include "quickfix/FileStore.h"
 #include "quickfix/SocketInitiator.h"
-#ifdef HAVE_SSL
-#include "quickfix/SSLSocketInitiator.h"
-#include "quickfix/ThreadedSSLSocketInitiator.h"
-#endif
 #include "Application.h"
 #include "quickfix/Log.h"
 #include "quickfix/SessionSettings.h"
@@ -47,13 +43,6 @@ int main(int argc, char **argv) {
   }
   std::string file = argv[1];
 
-#ifdef HAVE_SSL
-  std::string isSSL;
-  if (argc > 2) {
-    isSSL.assign(argv[2]);
-  }
-#endif
-
   try {
     FIX::SessionSettings settings(file);
 
@@ -62,17 +51,8 @@ int main(int argc, char **argv) {
     FIX::ScreenLogFactory logFactory(settings);
 
     std::unique_ptr<FIX::Initiator> initiator;
-#ifdef HAVE_SSL
-    if (isSSL.compare("SSL") == 0) {
-      initiator = std::unique_ptr<FIX::Initiator>(
-          new FIX::ThreadedSSLSocketInitiator(application, storeFactory, settings, logFactory));
-    } else if (isSSL.compare("SSL-ST") == 0) {
-      initiator = std::unique_ptr<FIX::Initiator>(
-          new FIX::SSLSocketInitiator(application, storeFactory, settings, logFactory));
-    } else
-#endif
-      initiator
-          = std::unique_ptr<FIX::Initiator>(new FIX::SocketInitiator(application, storeFactory, settings, logFactory));
+    initiator
+        = std::unique_ptr<FIX::Initiator>(new FIX::SocketInitiator(application, storeFactory, settings, logFactory));
 
     initiator->start();
     application.run();

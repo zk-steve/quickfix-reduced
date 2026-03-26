@@ -24,11 +24,7 @@ ut_SOURCES = \
 	MessageSortersTestCase.cpp \
 	MessagesTestCase.cpp \
 	MessageStoreTestCase.h \
-	MySQLStoreTestCase.cpp \
-	NullStoreTestCase.cpp \
-	OdbcStoreTestCase.cpp \
 	ParserTestCase.cpp \
-	PostgreSQLStoreTestCase.cpp \
 	SessionFactoryTestCase.cpp \
 	SessionIDTestCase.cpp \
 	SessionSettingsTestCase.cpp \

@@ -21,11 +21,7 @@ if (QUICKFIX_TESTS)
   ${PROJECT_SOURCE_DIR}/src/C++/test/MemoryStoreTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/MessageSortersTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/MessagesTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/MySQLStoreTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/NullStoreTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/OdbcStoreTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/ParserTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/PostgreSQLStoreTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SessionFactoryTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SessionIDTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SessionSettingsTestCase.cpp
@@ -43,8 +39,7 @@ if (QUICKFIX_TESTS)
   ${PROJECT_SOURCE_DIR}/src/C++/test/TimeRangeTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtcTimeOnlyTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtcTimeStampTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/UtilityTestCase.cpp
-  ${PROJECT_SOURCE_DIR}/src/C++/test/UtilitySSLTestCase.cpp)
+  ${PROJECT_SOURCE_DIR}/src/C++/test/UtilityTestCase.cpp)
 
   add_executable(ut ut.cpp ${ut_SOURCES})
   

@@ -26,14 +26,7 @@ set(quickfix_SOURCES
   Message.cpp
   MessageSorters.cpp
   MessageStore.cpp
-  MySQLLog.cpp
-  MySQLStore.cpp
-  NullStore.cpp
-  OdbcLog.cpp
-  OdbcStore.cpp
   Parser.cpp
-  PostgreSQLLog.cpp
-  PostgreSQLStore.cpp
   pugixml.cpp
   PUGIXML_DOMDocument.cpp
   Session.cpp
@@ -59,28 +52,17 @@ else()
   list(APPEND quickfix_SOURCES SocketMonitor_UNIX.cpp)
 endif()
 
-if (HAVE_SSL)
-  set (quickfix_SOURCES ${quickfix_SOURCES}
-    SSLSocketAcceptor.cpp
-    SSLSocketConnection.cpp
-    SSLSocketInitiator.cpp
-    ThreadedSSLSocketAcceptor.cpp
-    ThreadedSSLSocketConnection.cpp
-    ThreadedSSLSocketInitiator.cpp
-    UtilitySSL.cpp)
-endif()
-
 if (WIN32)
   add_library(${PROJECT_NAME} STATIC  ${quickfix_SOURCES})
   set_target_properties (${PROJECT_NAME} PROPERTIES DEBUG_POSTFIX d)
-  target_link_libraries(${PROJECT_NAME} ${OPENSSL_LIBRARIES} ${MYSQL_CLIENT_LIBS} ${PostgreSQL_LIBRARIES} ws2_32 crypt32)
+  target_link_libraries(${PROJECT_NAME} ws2_32 crypt32)
 else()
    if (QUICKFIX_SHARED_LIBS)
 	   add_library(${PROJECT_NAME} SHARED  ${quickfix_SOURCES})
    else()
 	   add_library(${PROJECT_NAME} STATIC  ${quickfix_SOURCES})
   endif()
-  target_link_libraries(${PROJECT_NAME} ${OPENSSL_LIBRARIES} ${MYSQL_CLIENT_LIBS} ${PostgreSQL_LIBRARIES} ${ODBC_LIBRARIES} pthread)
+  target_link_libraries(${PROJECT_NAME} pthread)
 endif()
 
 include(CheckFunctionExists)

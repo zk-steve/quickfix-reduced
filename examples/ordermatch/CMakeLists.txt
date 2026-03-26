@@ -1,8 +1,4 @@
-if (HAVE_SSL AND WIN32)
-set(applink_SOURCE ${OPENSSL_INCLUDE_DIR}/openssl/applink.c)
-endif()
-
-add_executable(ordermatch Application.cpp Market.cpp ordermatch.cpp ${applink_SOURCE})
+add_executable(ordermatch Application.cpp Market.cpp ordermatch.cpp)
 
 target_include_directories(ordermatch PRIVATE ${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/include/quickfix ${PROJECT_SOURCE_DIR})
 

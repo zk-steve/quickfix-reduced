@@ -30,8 +30,6 @@ namespace std
 %ignore _REENTRANT;
 %rename(SocketInitiatorBase) FIX::SocketInitiator;
 %rename(SocketAcceptorBase) FIX::SocketAcceptor;
-%rename(SSLSocketInitiatorBase) FIX::SSLSocketInitiator;
-%rename(SSLSocketAcceptorBase) FIX::SSLSocketAcceptor;
 %rename(ThreadedSocketInitiatorBase) FIX::ThreadedSocketInitiator;
 %rename(ThreadedSocketAcceptorBase) FIX::ThreadedSocketAcceptor;
 
@@ -80,36 +78,9 @@ namespace std
 #include <SocketAcceptor.h>
 #include <DataDictionary.h>
 #include <SocketMonitor.h>
-#include <DatabaseConnectionID.h>
-#include <DatabaseConnectionPool.h>
 #include <ThreadedSocketAcceptor.h>
 #include <ThreadedSocketInitiator.h>
 #include <ThreadedSocketConnection.h>
-#include <NullStore.h>
-
-#ifdef HAVE_SSL
-#include <SSLSocketAcceptor.h>
-#include <SSLSocketInitiator.h>
-#include <SSLSocketConnection.h>
-#else
-#include <SSLStubs.h>
-#endif
-
-#ifdef HAVE_MYSQL
-#include <MySQLConnection.h>
-#include <MySQLStore.h>
-#include <MySQLLog.h>
-#else
-#include <MySQLStubs.h>
-#endif
-
-#ifdef HAVE_POSTGRESQL
-#include <PostgreSQLConnection.h>
-#include <PostgreSQLStore.h>
-#include <PostgreSQLLog.h>
-#else
-#include <PostgreSQLStubs.h>
-#endif
 
 #include <functional>
 #ifdef SWIGPYTHON
@@ -556,16 +527,5 @@ typedef FIX::SessionSettings SessionSettings;
 %include "../C++/SocketAcceptor.h"
 %include "../C++/DataDictionary.h"
 %include "../C++/SocketMonitor.h"
-%include "../C++/SSLSocketAcceptor.h"
-%include "../C++/SSLSocketInitiator.h"
-%include "../C++/DatabaseConnectionID.h"
-%include "../C++/DatabaseConnectionPool.h"
-%include "../C++/MySQLConnection.h"
-%include "../C++/MySQLStore.h"
-%include "../C++/MySQLLog.h"
-%include "../C++/PostgreSQLConnection.h"
-%include "../C++/PostgreSQLStore.h"
-%include "../C++/PostgreSQLLog.h"
 %include "../C++/ThreadedSocketAcceptor.h"
 %include "../C++/ThreadedSocketInitiator.h"
-%include "../C++/NullStore.h"

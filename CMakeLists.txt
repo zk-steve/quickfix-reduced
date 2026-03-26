@@ -31,11 +31,6 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake/")
 include(QuickfixPlatformSettings)
 include(QuickfixPrebuildSetup)
 
-# Call cmake with-DHAVE_SSL=ON to compile with SSL. Similarly for others.
-option(HAVE_SSL "Build with SSL")
-option(HAVE_MYSQL "Build with MySQL")
-option(HAVE_POSTGRESQL "Build with PostgreSQL")
-option(HAVE_ODBC "Build with ODBC")
 option(HAVE_PYTHON "Build with default Python version")
 option(HAVE_PYTHON3 "Build with default Python3 version")
 
@@ -44,43 +39,6 @@ option(QUICKFIX_SHARED_LIBS "Build using shared libraries" ON)
 # add option to build other targets
 option(QUICKFIX_EXAMPLES "Build quickfix examples" ON)
 option(QUICKFIX_TESTS "Build quickfix tests" ON)
-
-#Make sure that a previous config.h has not undefined HAVE_SSL
-if(HAVE_SSL)
-# Can set location explicitly, example, cmake -DOPENSSL_ROOT_DIR=/usr/local/ssl -DOPENSSL_LIBRARIES=/usr/local/ssl/lib
-
-find_package(OpenSSL REQUIRED)
-include_directories(${OPENSSL_INCLUDE_DIR})
-
-message("-- OPENSSL_INCLUDE_DIR: ${OPENSSL_INCLUDE_DIR}")
-message("-- OPENSSL_LIBRARIES: ${OPENSSL_LIBRARIES}")
-message("-- OPENSSL_ROOT_DIR: ${OPENSSL_ROOT_DIR}")
-
-message("-- Building with SSL")
-endif()
-
-if(HAVE_MYSQL)
-find_package(MySQL REQUIRED)
-include_directories(${MYSQL_INCLUDE_DIR})
-
-message("-- Building with MySQL")
-endif()
-
-if(HAVE_POSTGRESQL)
-find_package(PostgreSQL REQUIRED)
-include_directories(${PostgreSQL_INCLUDE_DIRS})
-
-message("-- Building with POSTGRESQL")
-endif()
-
-if(HAVE_ODBC)
-find_package(ODBC REQUIRED)
-add_definitions(-DHAVE_ODBC)
-include_directories(SYSTEM ${ODBC_INCLUDE_DIRS})
-set(ODBC_LIBRARIES "ODBC::ODBC")
-
-message("-- Building with ODBC")
-endif()
 
 if (HAVE_PYTHON)
   find_package(PythonLibs REQUIRED)

@@ -1,13 +1,9 @@
-if (HAVE_SSL AND WIN32)
-set(applink_SOURCE ${OPENSSL_INCLUDE_DIR}/openssl/applink.c)
-endif()
-
 set (executor_NAME executor)
 if (WIN32)
 set (executor_NAME ${executor_NAME}_cpp)
 endif()
 
-add_executable(${executor_NAME} Application.cpp executor.cpp ${applink_SOURCE})
+add_executable(${executor_NAME} Application.cpp executor.cpp)
 
 target_include_directories(${executor_NAME} PRIVATE ${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/include/quickfix ${PROJECT_SOURCE_DIR})
 
@@ -22,4 +18,3 @@ set_target_properties(${executor_NAME} PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY_RELEASE ${PROJECT_SOURCE_DIR}/bin/release/executor_cpp/
                       RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${PROJECT_SOURCE_DIR}/bin/release/executor_cpp/)
 endif()
-

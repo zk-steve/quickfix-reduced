@@ -45,27 +45,8 @@ libquickfix_la_SOURCES = \
 	ThreadedSocketInitiator.h \
 	ThreadedSocketConnection.cpp \
 	ThreadedSocketConnection.h \
-	NullStore.cpp \
-	NullStore.h \
 	FileStore.cpp \
 	FileStore.h \
-	MySQLConnection.h \
-	MySQLStore.cpp \
-	MySQLStore.h \
-	MySQLLog.cpp \
-	MySQLLog.h \
-	PostgreSQLConnection.h \
-	PostgreSQLStore.cpp \
-	PostgreSQLStore.h \
-	PostgreSQLLog.cpp \
-	PostgreSQLLog.h \
-	OdbcConnection.h \
-	OdbcStore.cpp \
-	OdbcStore.h \
-	OdbcLog.cpp \
-	OdbcLog.h \
-	DatabaseConnectionID.h \
-	DatabaseConnectionPool.h \
 	Dictionary.cpp \
 	Dictionary.h \
 	DataDictionary.cpp \
@@ -122,27 +103,6 @@ libquickfix_la_SOURCES = \
 	scope_guard.hpp \
 	MessageCracker.h \
 	Responder.h
-
-if HAVE_SSL
-libquickfix_la_ssl_SOURCES = ThreadedSSLSocketAcceptor.cpp \
-	ThreadedSSLSocketAcceptor.h \
-	ThreadedSSLSocketInitiator.cpp \
-	ThreadedSSLSocketInitiator.h \
-	ThreadedSSLSocketConnection.cpp \
-	ThreadedSSLSocketConnection.h \
-	SSLSocketAcceptor.cpp \
-	SSLSocketAcceptor.h \
-	SSLSocketInitiator.cpp \
-	SSLSocketInitiator.h \
-	SSLSocketConnection.cpp \
-	SSLSocketConnection.h \
-	UtilitySSL.cpp \
-	UtilitySSL.h
-else
-libquickfix_la_ssl_SOURCES =
-endif
-
-libquickfix_la_SOURCES += $(libquickfix_la_ssl_SOURCES)
 
 BUILT_SOURCES = Allocator.h
 CLEANFILES = Allocator.h
